@@ -1,3 +1,5 @@
+import fs from 'fs';
+import https from 'https';
 import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
@@ -124,4 +126,16 @@ app.post('/api/payment', authMiddleware, async (req, res) => {
   }
 });
 
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+try {
+  const options = {
+    key: fs.readFileSync('/etc/letsencrypt/live/api.adhithe.in/privkey.pem'),
+    cert: fs.readFileSync('/etc/letsencrypt/live/api.adhithe.in/fullchain.pem')
+  };
+
+  https.createServer(options, app).listen(PORT, () => {
+    console.log(`HTTPS Server running on port ${PORT}`);
+  });
+} catch (error) {
+  console.log('SSL certificates not found, falling back to HTTP.');
+  app.listen(PORT, () => console.log(`HTTP Server running on port ${PORT}`));
+}
