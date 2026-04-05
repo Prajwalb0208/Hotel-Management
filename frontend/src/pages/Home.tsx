@@ -20,7 +20,7 @@ export default function Home() {
     fetch(`${API_URL}/api/food`)
       .then(res => res.json())
       .then(data => setFoods(data))
-      .catch(err => toast.error('Failed to load menu'));
+      .catch(() => toast.error('Failed to load menu'));
   }, []);
 
   const handleAddToCart = async (food: FoodItem) => {
