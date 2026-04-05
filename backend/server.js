@@ -40,6 +40,10 @@ const authMiddleware = (req, res, next) => {
 
 // Routes
 
+app.get('/', (req, res) => {
+  res.json({ message: 'Hotel Management API is running' });
+});
+
 // 1. Auth Register
 app.post('/api/auth/register', async (req, res) => {
   try {
